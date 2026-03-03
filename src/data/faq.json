@@ -1,0 +1,34 @@
+[
+  {
+    "q": "How do I sync with my partner?",
+    "a": "Open Settings → Partner Sync → Generate a unique QR code. Your partner scans it with their device, establishing a secure ECDH key exchange. All data shared between you is end-to-end encrypted from that moment."
+  },
+  {
+    "q": "Is my data really secure?",
+    "a": "Absolutely. We use AES-256-GCM encryption on your device before any data leaves it. Our servers only store encrypted blobs — we physically cannot read your information. Our cryptographic libraries are open-source and regularly audited."
+  },
+  {
+    "q": "Can I export my data?",
+    "a": "Yes. Go to Settings → Data → Export. You can download your full history as encrypted JSON or readable CSV. Your data always belongs to you, and you can delete your account and all server data at any time."
+  },
+  {
+    "q": "What happens if I lose my phone?",
+    "a": "Your encrypted data is backed up securely to the cloud. When you sign in on a new device, your data is restored after verifying your identity and decryption passphrase. No one, including us, can access it without your keys."
+  },
+  {
+    "q": "Can I use Twilight Garden without a partner?",
+    "a": "Yes. While the app is optimized for couples, the core predictive AI, clinical-grade tracking, and wellness features provide immense value for individual users seeking deeper self-understanding."
+  },
+  {
+    "q": "Are wearable integrations included?",
+    "a": "Yes. Apple Health and Oura Ring integrations are fully supported, enabling deeper biometric correlation and more precise predictive AI models."
+  },
+  {
+    "q": "Is there a free plan?",
+    "a": "During our early access period, all features are completely free. We believe in building trust first. When premium tiers launch, early adopters will receive permanent benefits."
+  },
+  {
+    "q": "How accurate is the predictive AI?",
+    "a": "Our models are trained on peer-reviewed endocrinology research and improve with your personal data over time. Most users see highly accurate predictions within 2-3 cycles of consistent logging."
+  }
+]

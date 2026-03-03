@@ -1,0 +1,49 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lotusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c084fc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e056fd;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#lotusGrad)" stroke="#d946ef" stroke-width="3"/>
+  
+  <!-- Inner circle background -->
+  <circle cx="100" cy="100" r="85" fill="#0a0a0f"/>
+  
+  <!-- Moon crescent -->
+  <path d="M 60 80 Q 70 70 75 85 Q 70 95 60 90" fill="#fef3c7" opacity="0.9"/>
+  
+  <!-- Lotus petals (5 petals) -->
+  <g transform="translate(100, 100)">
+    <!-- Petal 1 (top) -->
+    <ellipse cx="0" cy="-35" rx="12" ry="25" fill="#f472b6" opacity="0.9" transform="rotate(0)"/>
+    <!-- Petal 2 -->
+    <ellipse cx="0" cy="-35" rx="12" ry="25" fill="#ec4899" opacity="0.85" transform="rotate(72)"/>
+    <!-- Petal 3 -->
+    <ellipse cx="0" cy="-35" rx="12" ry="25" fill="#f472b6" opacity="0.9" transform="rotate(144)"/>
+    <!-- Petal 4 -->
+    <ellipse cx="0" cy="-35" rx="12" ry="25" fill="#ec4899" opacity="0.85" transform="rotate(216)"/>
+    <!-- Petal 5 -->
+    <ellipse cx="0" cy="-35" rx="12" ry="25" fill="#f472b6" opacity="0.9" transform="rotate(288)"/>
+    
+    <!-- Center -->
+    <circle cx="0" cy="0" r="10" fill="#fcd34d" opacity="0.95"/>
+    <circle cx="-2" cy="-1" r="3" fill="#f59e0b" opacity="0.7"/>
+    <circle cx="2" cy="1" r="2" fill="#fbbf24" opacity="0.8"/>
+  </g>
+  
+  <!-- Stem and leaves -->
+  <path d="M 100 180 Q 95 140 100 100" stroke="#86efac" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="85" cy="150" rx="8" ry="15" fill="#86efac" opacity="0.8" transform="rotate(-30 85 150)"/>
+  <ellipse cx="115" cy="160" rx="7" ry="14" fill="#6ee7b7" opacity="0.75" transform="rotate(35 115 160)"/>
+  
+  <!-- Decorative stars -->
+  <g fill="#fef3c7" opacity="0.6">
+    <circle cx="50" cy="50" r="2"/>
+    <circle cx="150" cy="60" r="2.5"/>
+    <circle cx="60" cy="140" r="1.8"/>
+    <circle cx="140" cy="130" r="2.2"/>
+  </g>
+</svg>
