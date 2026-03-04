@@ -27,6 +27,20 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Remove Recharts default focus outlines / white border boxes */
+.recharts-wrapper,
+.recharts-surface,
+.recharts-legend-wrapper,
+.recharts-responsive-container {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.recharts-wrapper svg {
+  outline: none !important;
+}
+
 body {
   background-color: var(--color-midnight);
   color: #ffffff;

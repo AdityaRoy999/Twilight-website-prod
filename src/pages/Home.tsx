@@ -420,7 +420,7 @@ export const Home = () => {
               
               <div className="relative z-10">
                 <h3 className="text-2xl font-semibold mb-2 text-white tracking-wide">Early Access</h3>
-                <div className="text-5xl font-display font-bold mb-6 text-white">$0<span className="text-lg text-white/40 font-normal">/forever</span></div>
+                <div className="text-5xl font-display font-bold mb-6 text-white">$0<span className="text-lg text-white/40 font-normal">/for now</span></div>
                 <p className="text-white/60 mb-8 leading-relaxed font-light">Enjoy full access to all Twilight Garden features completely free during our early release period.</p>
                 <ul className="space-y-4 mb-10 text-white/80 text-sm">
                   <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-orchid shadow-[0_0_10px_rgba(224,86,253,0.5)]" /> Everything unlocked (Free for now)</li>

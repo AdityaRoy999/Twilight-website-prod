@@ -39,10 +39,7 @@ const SERVICE_ICONS: Record<string, React.ElementType> = {
   'Supabase Storage': HardDrive,
   'Cloudflare Proxy': Cloud,
   'Desktop Updates': Server,
-  'Giphy API': ImageIcon,
-  'Google Search API': Search,
-  'Serper API': Zap,
-  'Gemini API': MessageSquare
+  'AI Engine': Zap
 };
 
 const SERVICE_COLORS: Record<string, { text: string; bg: string; border: string; hex: string }> = {
@@ -52,16 +49,12 @@ const SERVICE_COLORS: Record<string, { text: string; bg: string; border: string;
   'Supabase Storage': { text: 'text-amber-400', bg: 'bg-amber-400/8', border: 'border-amber-400/15', hex: '#fbbf24' },
   'Cloudflare Proxy': { text: 'text-orange-400', bg: 'bg-orange-400/8', border: 'border-orange-400/15', hex: '#fb923c' },
   'Desktop Updates': { text: 'text-violet-400', bg: 'bg-violet-400/8', border: 'border-violet-400/15', hex: '#a78bfa' },
-  'Giphy API': { text: 'text-pink-400', bg: 'bg-pink-400/8', border: 'border-pink-400/15', hex: '#f472b6' },
-  'Google Search API': { text: 'text-blue-400', bg: 'bg-blue-400/8', border: 'border-blue-400/15', hex: '#60a5fa' },
-  'Serper API': { text: 'text-yellow-400', bg: 'bg-yellow-400/8', border: 'border-yellow-400/15', hex: '#facc15' },
-  'Gemini API': { text: 'text-indigo-400', bg: 'bg-indigo-400/8', border: 'border-indigo-400/15', hex: '#818cf8' },
+  'AI Engine': { text: 'text-fuchsia-400', bg: 'bg-fuchsia-400/8', border: 'border-fuchsia-400/15', hex: '#e879f9' },
 };
 
 const DEFAULT_SERVICES = [
   'Website', 'Supabase Auth', 'Supabase Database', 'Supabase Storage', 
-  'Cloudflare Proxy', 'Desktop Updates', 'Giphy API', 'Google Search API', 
-  'Serper API', 'Gemini API'
+  'Cloudflare Proxy', 'Desktop Updates', 'AI Engine'
 ];
 
 /* ─── Helpers ───────────────────────────────────────── */
@@ -112,6 +105,15 @@ export const Status = () => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   
   const [activeTab, setActiveTab] = useState<'cards' | 'line' | 'bar' | 'pie'>('cards');
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
 
   /* ─── Fetch Data ──────────────────────────────────── */
   const fetchData = async (triggerNewCheck = false) => {
@@ -524,10 +526,10 @@ export const Status = () => {
           )}
 
           {activeTab === 'bar' && (
-            <div className="glass-card rounded-[28px] p-8 h-[500px]">
-              <h2 className="text-xl font-display font-semibold text-white/80 mb-6">Current Service Latency Comparison</h2>
+            <div className="glass-card rounded-[28px] p-6 md:p-8 h-[400px] md:h-[500px]">
+              <h2 className="text-lg md:text-xl font-display font-semibold text-white/80 mb-6 uppercase tracking-wider">Latency Comparison</h2>
               <ResponsiveContainer width="100%" height="90%" minWidth={0} minHeight={0}>
-                <BarChart data={barChartData} margin={{ top: 20, right: 30, left: 0, bottom: 60 }}>
+                <BarChart data={barChartData} margin={{ top: 20, right: 10, left: -20, bottom: isMobile ? 80 : 60 }}>
                   <defs>
                     {barChartData.map((entry, index) => {
                       const baseColor = SERVICE_COLORS[entry.name === 'Sup. Database' ? 'Supabase Database' : entry.name === 'Sup. Auth' ? 'Supabase Auth' : entry.name === 'Sup. Storage' ? 'Supabase Storage' : entry.name]?.hex || '#ca78e3';
@@ -540,17 +542,26 @@ export const Status = () => {
                     })}
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                  <XAxis dataKey="name" tick={{fill: 'rgba(255,255,255,0.4)', fontSize: 12}} angle={-45} textAnchor="end" height={80} interval={0} axisLine={false} tickLine={false} />
-                  <YAxis tick={{fill: 'rgba(255,255,255,0.4)', fontSize: 12}} axisLine={false} tickLine={false} dx={-10} unit="ms" />
-                  <RechartsTooltip 
-                    cursor={{fill: 'rgba(255,255,255,0.02)'}}
-                    contentStyle={{ backgroundColor: '#0A0A0A', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.5)' }}
-                    itemStyle={{ color: '#fff' }}
+                  <XAxis 
+                    dataKey="name" 
+                    tick={{fill: 'rgba(255,255,255,0.4)', fontSize: isMobile ? 10 : 12}} 
+                    angle={-45} 
+                    textAnchor="end" 
+                    height={isMobile ? 100 : 80} 
+                    interval={isMobile ? 1 : 0} 
+                    axisLine={false} 
+                    tickLine={false} 
                   />
-                  <Bar dataKey="latency" name="Latency" radius={[6, 6, 0, 0]} activeBar={{ stroke: '#fff', strokeWidth: 1 }}>
+                  <YAxis tick={{fill: 'rgba(255,255,255,0.4)', fontSize: 10}} axisLine={false} tickLine={false} dx={-5} unit="ms" />
+                  <RechartsTooltip 
+                    cursor={{fill: 'rgba(255,255,255,0.03)'}}
+                    contentStyle={{ backgroundColor: '#0F0F15', borderColor: 'rgba(255,255,255,0.08)', borderRadius: '16px', color: '#fff', boxShadow: '0 10px 30px rgba(0,0,0,0.5)', border: 'none' }}
+                    itemStyle={{ color: '#fff', fontSize: '12px' }}
+                  />
+                  <Bar dataKey="latency" name="Latency" radius={[4, 4, 0, 0]} barSize={isMobile ? 20 : 40}>
                     {barChartData.map((entry, index) => {
                       const baseColor = SERVICE_COLORS[entry.name === 'Sup. Database' ? 'Supabase Database' : entry.name === 'Sup. Auth' ? 'Supabase Auth' : entry.name === 'Sup. Storage' ? 'Supabase Storage' : entry.name]?.hex || '#ca78e3';
-                      return <Cell key={`cell-${index}`} fill={`url(#colorUv-${index})`} stroke={baseColor} strokeWidth={1} strokeOpacity={0.5} />;
+                      return <Cell key={`cell-${index}`} fill={`url(#colorUv-${index})`} stroke="none" />;
                     })}
                   </Bar>
                 </BarChart>
@@ -567,7 +578,8 @@ export const Status = () => {
                   <XAxis dataKey="time" tick={{fill: 'rgba(255,255,255,0.4)', fontSize: 12}} axisLine={false} tickLine={false} dy={10} />
                   <YAxis tick={{fill: 'rgba(255,255,255,0.4)', fontSize: 12}} axisLine={false} tickLine={false} dx={-10} unit="ms" />
                   <RechartsTooltip 
-                    contentStyle={{ backgroundColor: '#0A0A0A', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }}
+                    contentStyle={{ backgroundColor: '#0F0F15', border: 'none', borderRadius: '16px', color: '#fff', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}
+                    itemStyle={{ color: '#fff', fontSize: '12px' }}
                   />
                   <Legend wrapperStyle={{ paddingTop: '20px', opacity: 0.8, fontSize: '12px' }} />
                   {DEFAULT_SERVICES.slice(0, 5).map((svc) => (
@@ -598,8 +610,8 @@ export const Status = () => {
                     ))}
                   </Pie>
                   <RechartsTooltip 
-                    contentStyle={{ backgroundColor: '#0A0A0A', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }}
-                    itemStyle={{ color: '#fff' }}
+                    contentStyle={{ backgroundColor: '#0F0F15', border: 'none', borderRadius: '16px', color: '#fff', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}
+                    itemStyle={{ color: '#fff', fontSize: '12px' }}
                   />
                   <Legend verticalAlign="bottom" height={36} wrapperStyle={{ opacity: 0.8, fontSize: '14px' }} iconType="circle" />
                 </PieChart>

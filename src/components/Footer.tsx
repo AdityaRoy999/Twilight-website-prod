@@ -57,7 +57,7 @@ export const Footer = () => {
               <img
                 src="/twilight.png"
                 alt="Twilight Garden"
-                className="w-9 h-9 group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_2px_10px_rgba(224,86,253,0.4)]"
+                className="w-9 h-9 object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_2px_10px_rgba(224,86,253,0.4)]"
               />
               <span className="text-xl font-display font-bold tracking-tight">Twilight Garden</span>
             </Link>
