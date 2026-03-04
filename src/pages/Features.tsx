@@ -71,10 +71,33 @@ export const Features = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
+    const ta = 'play reverse play reverse';
+
     gsap.fromTo('.feat-header > *',
       { y: 30, autoAlpha: 0 },
       { y: 0, autoAlpha: 1, stagger: 0.08, duration: 1, ease: 'expo.out' }
     );
+
+    gsap.utils.toArray<HTMLElement>('.feat-section-title').forEach((el) => {
+      gsap.fromTo(el,
+        { y: 40, autoAlpha: 0 },
+        {
+          scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: ta },
+          y: 0, autoAlpha: 1, duration: 1, ease: 'power3.out',
+        }
+      );
+    });
+
+    gsap.utils.toArray<HTMLElement>('.feat-card-grid').forEach((grid) => {
+      gsap.fromTo(grid.children,
+        { y: 50, autoAlpha: 0, scale: 0.96 },
+        {
+          scrollTrigger: { trigger: grid, start: 'top 88%', toggleActions: ta },
+          y: 0, autoAlpha: 1, scale: 1,
+          stagger: 0.12, duration: 1.1, ease: 'expo.out',
+        }
+      );
+    });
   }, { scope: containerRef });
 
   return (
@@ -100,8 +123,8 @@ export const Features = () => {
         </div>
 
         <div className="mb-24 px-6 max-w-7xl mx-auto">
-          <h2 className="text-3xl font-semibold mb-12 text-center text-white/90 tracking-wide">The Menstruator Experience</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <h2 className="feat-section-title text-3xl font-semibold mb-12 text-center text-white/90 tracking-wide">The Menstruator Experience</h2>
+          <div className="feat-card-grid grid grid-cols-1 md:grid-cols-3 gap-6">
             {primaryFeatures.map((feature, index) => (
               <SpotlightCard key={index} className={`p-8 h-full flex flex-col group transition-colors duration-500 bg-midnight/50 backdrop-blur-xl border-white/[0.05] hover:border-white/[0.12] ${feature.border}`}>
                 <div className={`w-12 h-12 rounded-2xl flex flex-shrink-0 items-center justify-center mb-8 bg-midnight-light border border-white/[0.05] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] group-hover:scale-110 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]`}>
@@ -115,8 +138,8 @@ export const Features = () => {
         </div>
 
         <div className="mb-24 px-6 max-w-7xl mx-auto">
-          <h2 className="text-3xl font-semibold mb-12 text-center text-white/90 tracking-wide">The Partner Experience</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <h2 className="feat-section-title text-3xl font-semibold mb-12 text-center text-white/90 tracking-wide">The Partner Experience</h2>
+          <div className="feat-card-grid grid grid-cols-1 md:grid-cols-3 gap-6">
             {partnerFeatures.map((feature, index) => (
               <SpotlightCard key={index} className={`p-8 h-full flex flex-col group transition-colors duration-500 bg-midnight/50 backdrop-blur-xl border-white/[0.05] hover:border-white/[0.12] ${feature.border}`}>
                 <div className={`w-12 h-12 rounded-2xl flex flex-shrink-0 items-center justify-center mb-8 bg-midnight-light border border-white/[0.05] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] group-hover:scale-110 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]`}>
@@ -130,8 +153,8 @@ export const Features = () => {
         </div>
 
         <div className="px-6 max-w-7xl mx-auto">
-          <h2 className="text-3xl font-semibold mb-12 text-center text-white/90 tracking-wide">The AI Assistant</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <h2 className="feat-section-title text-3xl font-semibold mb-12 text-center text-white/90 tracking-wide">The AI Assistant</h2>
+          <div className="feat-card-grid grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {aiFeatures.map((feature, index) => (
               <SpotlightCard key={index} className={`p-8 h-full flex flex-col group transition-colors duration-500 bg-midnight/50 backdrop-blur-xl border-white/[0.05] hover:border-white/[0.12] ${feature.border}`}>
                 <div className={`w-12 h-12 rounded-2xl flex flex-shrink-0 items-center justify-center mb-8 bg-midnight-light border border-white/[0.05] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] group-hover:scale-110 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]`}>

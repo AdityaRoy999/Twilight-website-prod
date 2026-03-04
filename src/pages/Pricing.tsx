@@ -37,16 +37,18 @@ export const Pricing = () => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   useGSAP(() => {
+    const ta = 'play reverse play reverse';
+
     gsap.fromTo('.pricing-header > *',
       { y: 30, autoAlpha: 0 },
       { y: 0, autoAlpha: 1, stagger: 0.08, duration: 1, ease: 'expo.out' }
     );
 
     gsap.fromTo('.pricing-card',
-      { y: 50, autoAlpha: 0 },
+      { y: 30, autoAlpha: 0 },
       {
-        y: 0, autoAlpha: 1, stagger: 0.12, duration: 1, ease: 'expo.out',
-        scrollTrigger: { trigger: '.pricing-grid', start: 'top 90%' },
+        y: 0, autoAlpha: 1, stagger: 0.1, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: '.pricing-grid', start: 'top 98%', toggleActions: ta },
       }
     );
 
@@ -54,7 +56,7 @@ export const Pricing = () => {
       { y: 16, autoAlpha: 0 },
       {
         y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.7, ease: 'power3.out',
-        scrollTrigger: { trigger: '.faq-section', start: 'top 90%' },
+        scrollTrigger: { trigger: '.faq-section', start: 'top 90%', toggleActions: ta },
       }
     );
   }, { scope: containerRef });

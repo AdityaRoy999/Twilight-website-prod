@@ -169,20 +169,11 @@ html.light-theme .glass-card:hover {
   color: white;
 }
 
-/* Scrollbar */
+/* Hide scrollbar completely — Lenis handles smooth scroll */
+html, body {
+  scrollbar-width: none;           /* Firefox */
+  -ms-overflow-style: none;        /* IE / Edge */
+}
 ::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.15);
+  display: none;                   /* Chrome / Safari / Opera */
 }

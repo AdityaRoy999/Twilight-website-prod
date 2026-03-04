@@ -36,6 +36,8 @@ export const About = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
+    const ta = 'play reverse play reverse';
+
     gsap.fromTo('.about-header > *',
       { y: 30, autoAlpha: 0 },
       { y: 0, autoAlpha: 1, stagger: 0.08, duration: 1, ease: 'expo.out' }
@@ -44,18 +46,16 @@ export const About = () => {
     gsap.fromTo('.about-image',
       { x: -30, autoAlpha: 0 },
       {
-        x: 0, autoAlpha: 1, duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.about-content', start: 'top 90%' },
+        x: 0, autoAlpha: 1, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: '.about-content', start: 'top 90%', toggleActions: ta },
       }
     );
 
     gsap.fromTo('.about-value',
       { x: 30, autoAlpha: 0 },
       {
-        x: 0, autoAlpha: 1, stagger: 0.1, duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.about-content', start: 'top 90%' },
+        x: 0, autoAlpha: 1, stagger: 0.1, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: '.about-content', start: 'top 90%', toggleActions: ta },
       }
     );
   }, { scope: containerRef });

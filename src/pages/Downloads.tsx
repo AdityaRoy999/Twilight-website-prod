@@ -71,8 +71,21 @@ export const Downloads = () => {
     );
 
     gsap.fromTo('.dl-card',
-      { y: 40, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, stagger: 0.1, duration: 1, ease: 'power3.out', delay: 0.15 }
+      { y: 40, autoAlpha: 0, scale: 0.97 },
+      {
+        y: 0, autoAlpha: 1, scale: 1,
+        stagger: 0.1, duration: 1, ease: 'expo.out',
+        scrollTrigger: { trigger: '.dl-card', start: 'top 92%' },
+      }
+    );
+
+    gsap.fromTo('.dl-grid > *',
+      { y: 30, autoAlpha: 0 },
+      {
+        y: 0, autoAlpha: 1,
+        stagger: 0.12, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: '.dl-grid', start: 'top 90%' },
+      }
     );
   }, { scope: containerRef });
 
@@ -121,7 +134,7 @@ export const Downloads = () => {
         </div>
 
         {/* Other platforms - 2x2 grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto px-6">
+        <div className="dl-grid grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto px-6">
           {platforms.slice(1).map((platform, index) => (
             <div 
               key={platform.name}

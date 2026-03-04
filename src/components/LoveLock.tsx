@@ -77,21 +77,22 @@ export const LoveLock = () => {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-midnight to-transparent z-20 pointer-events-none" />
         
         <div className="space-y-6 relative z-10 px-4">
-          <div className="chat-msg-1 flex justify-end will-change-transform">
-            <div className="bg-gradient-to-br from-pink-500 to-magenta/80 text-white p-5 rounded-[24px] rounded-tr-sm max-w-[85%] shadow-[0_8px_30px_rgba(236,72,153,0.3)] relative">
+          <div className="chat-msg-1 flex justify-start will-change-transform">
+            <div className="bg-white/[0.08] backdrop-blur-2xl border border-white/[0.1] p-5 rounded-[24px] rounded-tl-sm max-w-[85%] shadow-[0_8px_32px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.05)]">
               <p className="text-[15px] font-medium leading-relaxed">Feeling a bit low energy today. Might need some extra patience later. ☁️</p>
-              <div className="flex items-center justify-end gap-1 mt-2 text-xs text-white/80">
+              <div className="flex items-center justify-start gap-1 mt-2 text-xs text-white/60">
                 <span>07:56 PM</span>
-                <Check size={12} />
               </div>
             </div>
           </div>
 
-          <div className="chat-msg-2 flex justify-start will-change-transform">
-            <div className="bg-white/[0.08] backdrop-blur-2xl border border-white/[0.1] p-5 rounded-[24px] rounded-tl-sm max-w-[85%] shadow-[0_8px_32px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.05)]">
+          <div className="chat-msg-2 flex justify-end will-change-transform">
+            <div className="bg-gradient-to-br from-[#9c4c74] to-[#c85b89] text-white p-5 rounded-[24px] rounded-tr-sm max-w-[85%] shadow-[0_8px_30px_rgba(236,72,153,0.3)] relative">
               <p className="text-[15px] text-white/90 leading-relaxed font-light">Already on it. Picking up dinner and your favorite tea. Be there in 20. 🤍</p>
-              <div className="flex items-center justify-start gap-1 mt-2 text-xs text-white/60">
+              <div className="flex items-center justify-end gap-1 mt-2 text-xs text-white/80">
                 <span>07:57 PM</span>
+                <Check size={12} className="text-white/80" />
+                <Check size={12} className="-ml-2 text-white/80" />
               </div>
             </div>
           </div>

@@ -1,52 +1,97 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useLayoutEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const links = [
+  { name: 'Features', path: '/features' },
+  { name: 'Security', path: '/security' },
+  { name: 'Pricing', path: '/pricing' },
+  { name: 'Downloads', path: '/downloads' },
+  { name: 'Status', path: '/status' },
+];
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const lastScrollY = useRef(0);
+  const navbarRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
-  const rafId = useRef(0);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLDivElement>(null);
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const location = useLocation();
 
-  const updateProgress = useCallback(() => {
-    const el = progressRef.current;
-    if (!el) return;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-    el.style.transform = `scaleX(${pct / 100})`;
-  }, []);
+  // ── Animated Tab Indicator ──
+  const moveIndicator = useCallback(() => {
+    const activeIndex = links.findIndex(l => l.path === location.pathname);
+    const activeEl = linkRefs.current[activeIndex];
+    const pill = pillRef.current;
+    const indicator = indicatorRef.current;
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 20);
+    if (!activeEl || !pill || !indicator) {
+      // No active link (e.g. home page) — hide indicator
+      gsap.to(indicator, { autoAlpha: 0, duration: 0.25, ease: 'power2.out' });
+      return;
+    }
 
-      if (currentScrollY > 100) {
-        if (currentScrollY > lastScrollY.current + 4) {
-          setIsHidden(true);
+    const pillRect = pill.getBoundingClientRect();
+    const linkRect = activeEl.getBoundingClientRect();
+
+    gsap.to(indicator, {
+      x: linkRect.left - pillRect.left,
+      width: linkRect.width,
+      autoAlpha: 1,
+      duration: 0.4,
+      ease: 'power3.out',
+    });
+  }, [location.pathname]);
+
+  useLayoutEffect(() => {
+    // Small delay so refs are measured after render
+    const id = requestAnimationFrame(moveIndicator);
+    return () => cancelAnimationFrame(id);
+  }, [moveIndicator]);
+
+  // ── GSAP Entrance + Scroll Behaviour ──
+  useGSAP(() => {
+    // Entrance
+    gsap.fromTo(navbarRef.current,
+      { yPercent: -100, autoAlpha: 0 },
+      { yPercent: 0, autoAlpha: 1, duration: 1, ease: 'power3.out', delay: 0.2 }
+    );
+
+    // Scroll progress bar
+    gsap.to(progressRef.current, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.body,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.1,
+      },
+    });
+
+    // Hide/show on scroll direction
+    ScrollTrigger.create({
+      start: 'top -80',
+      end: 99999,
+      onUpdate: (self) => {
+        const y = window.scrollY;
+        setIsScrolled(y > 20);
+        if (self.direction === 1 && y > 100) {
+          gsap.to(navbarRef.current, { yPercent: -100, duration: 0.4, ease: 'power3.out' });
           setIsMobileMenuOpen(false);
-        } else if (currentScrollY < lastScrollY.current - 4) {
-          setIsHidden(false);
+        } else if (self.direction === -1 || y <= 100) {
+          gsap.to(navbarRef.current, { yPercent: 0, duration: 0.4, ease: 'power3.out' });
         }
-      } else {
-        setIsHidden(false);
-      }
-
-      lastScrollY.current = currentScrollY;
-      cancelAnimationFrame(rafId.current);
-      rafId.current = requestAnimationFrame(updateProgress);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    updateProgress();
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      cancelAnimationFrame(rafId.current);
-    };
-  }, [updateProgress]);
+      },
+    });
+  }, { scope: navbarRef });
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -64,17 +109,9 @@ export const Navbar = () => {
     });
   };
 
-  const links = [
-    { name: 'Features', path: '/features' },
-    { name: 'Security', path: '/security' },
-    { name: 'Pricing', path: '/pricing' },
-    { name: 'Downloads', path: '/downloads' },
-    { name: 'Help', path: '/help' },
-  ];
-
   return (
     <>
-      {/* ── Scroll Progress Bar (GPU-accelerated) ────────── */}
+      {/* ── Scroll Progress Bar ──────────────────────────── */}
       <div className="fixed top-0 left-0 right-0 z-[60] h-[2px] bg-white/[0.04]" aria-hidden="true">
         <div
           ref={progressRef}
@@ -83,18 +120,14 @@ export const Navbar = () => {
         />
       </div>
 
-      {/* ── Main Navbar ─────────────────────────────────────── */}
+      {/* ── Navbar ── transparent, no background bar ─────── */}
       <nav
-        className={`fixed top-[2px] left-0 right-0 z-50 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isHidden ? '-translate-y-full' : 'translate-y-0'
-        } ${
-          isScrolled
-            ? 'bg-midnight/70 backdrop-blur-[40px] saturate-150 py-4 shadow-[0_1px_0_rgba(255,255,255,0.04)]'
-            : 'bg-transparent py-6'
-        }`}
+        ref={navbarRef}
+        className="fixed top-[2px] left-0 right-0 z-50 will-change-transform py-4"
       >
         <div className="container mx-auto flex items-center justify-between px-6">
-          {/* Logo */}
+
+          {/* Logo — floats freely, no container */}
           <Link to="/" className="flex items-center gap-3 group">
             <img
               src="/twilight.png"
@@ -106,16 +139,31 @@ export const Navbar = () => {
             </span>
           </Link>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-1 bg-white/[0.03] p-1 border border-white/[0.05] rounded-full">
-            {links.map((link) => (
+          {/* ── Desktop: Floating Pill with Animated Tab Indicator ── */}
+          <div
+            ref={pillRef}
+            className={`hidden md:flex items-center gap-0.5 p-1 rounded-full border relative transition-all duration-500 ${
+              isScrolled
+                ? 'bg-white/[0.05] backdrop-blur-2xl border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.3)]'
+                : 'bg-white/[0.03] border-white/[0.05]'
+            }`}
+          >
+            {/* Sliding indicator behind active tab */}
+            <div
+              ref={indicatorRef}
+              className="absolute top-1 left-0 h-[calc(100%-8px)] rounded-full bg-white shadow-[0_2px_12px_rgba(255,255,255,0.15)]"
+              style={{ opacity: 0, width: 0 }}
+            />
+
+            {links.map((link, i) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative px-5 py-2 text-sm font-medium transition-all duration-500 rounded-full ${
+                ref={el => { linkRefs.current[i] = el; }}
+                className={`relative z-10 px-5 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
                   isActive(link.path)
-                    ? 'text-midnight bg-white shadow-[0_2px_10px_rgba(255,255,255,0.15)]'
-                    : 'text-white/60 hover:text-white hover:bg-white/[0.08]'
+                    ? 'text-midnight'
+                    : 'text-white/60 hover:text-white'
                 }`}
               >
                 {link.name}
@@ -123,10 +171,10 @@ export const Navbar = () => {
             ))}
           </div>
 
-          {/* Desktop Theme Toggle */}
+          {/* Theme Toggle — floats freely */}
           <button
             onClick={toggleTheme}
-            className="hidden md:flex w-9 h-9 border border-white/10 rounded-full items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300 ml-4"
+            className="hidden md:flex w-9 h-9 border border-white/10 rounded-full items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300"
             title="Toggle Theme"
           >
             <div className="w-4 h-4 rounded-full bg-gradient-to-tr from-zinc-400 to-white/80" />
@@ -142,7 +190,7 @@ export const Navbar = () => {
           </button>
         </div>
 
-        {/* Mobile Menu Dropdown */}
+        {/* ── Mobile Menu ──────────────────────────────────── */}
         <div
           className={`absolute top-full left-0 right-0 mx-4 mt-2 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isMobileMenuOpen
@@ -151,7 +199,6 @@ export const Navbar = () => {
           }`}
         >
           <div className="bg-midnight/95 backdrop-blur-[48px] border border-white/[0.08] rounded-3xl p-3 flex flex-col gap-1 shadow-[0_24px_64px_rgba(0,0,0,0.6)]">
-            {/* Branded header row */}
             <div className="flex items-center gap-3 px-4 py-3 mb-1 border-b border-white/[0.06]">
               <img src="/twilight.png" alt="" className="w-7 h-7 object-contain" />
               <span className="text-sm font-display font-semibold text-white/80">Twilight Garden</span>
@@ -170,7 +217,6 @@ export const Navbar = () => {
                 {link.name}
               </Link>
             ))}
-            {/* Theme toggle in mobile menu */}
             <div className="border-t border-white/[0.06] mt-1 pt-1">
               <button
                 onClick={() => { toggleTheme(); setIsMobileMenuOpen(false); }}
@@ -183,8 +229,6 @@ export const Navbar = () => {
           </div>
         </div>
       </nav>
-
-
     </>
   );
 };

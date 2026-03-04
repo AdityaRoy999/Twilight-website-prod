@@ -308,20 +308,49 @@ const features = [
 
 export const Home = () => {
   useGSAP(() => {
+    const ta = 'play reverse play reverse';
+
+    // 1. BentoGrid Staggered Fade Up
     gsap.fromTo('.bento-item', 
-      { y: 60, autoAlpha: 0 },
+      { y: 80, autoAlpha: 0, scale: 0.95 },
       {
-        scrollTrigger: {
-          trigger: '.bento-grid',
-          start: 'top 90%',
-        },
-        y: 0,
-        autoAlpha: 1,
-        stagger: 0.12,
-        duration: 1.2,
-        ease: 'expo.out',
+        scrollTrigger: { trigger: '.bento-grid', start: 'top 85%', toggleActions: ta },
+        y: 0, autoAlpha: 1, scale: 1,
+        stagger: 0.15, duration: 1.4, ease: 'expo.out',
       }
     );
+
+    // 2. Headings and Text Reveals
+    gsap.utils.toArray<HTMLElement>('.reveal-text').forEach((el) => {
+      gsap.fromTo(el,
+        { y: 40, autoAlpha: 0 },
+        {
+          scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: ta },
+          y: 0, autoAlpha: 1, duration: 1.2, ease: 'power3.out',
+        }
+      );
+    });
+
+    // 3. Simple fade ups (buttons, etc)
+    gsap.utils.toArray<HTMLElement>('.reveal-fade').forEach((el) => {
+      gsap.fromTo(el,
+        { autoAlpha: 0, y: 20 },
+        {
+          scrollTrigger: { trigger: el, start: 'top 95%', toggleActions: ta },
+          autoAlpha: 1, y: 0, duration: 1, ease: 'power2.out',
+        }
+      );
+    });
+
+    // 4. Pricing Card pop
+    gsap.fromTo('.reveal-pricing',
+      { y: 30, autoAlpha: 0 },
+      {
+        scrollTrigger: { trigger: '.reveal-pricing', start: 'top 98%', toggleActions: ta },
+        y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out',
+      }
+    );
+
   });
 
   return (
@@ -331,11 +360,11 @@ export const Home = () => {
       <Section className="py-32 relative z-10">
         <div className="absolute inset-0 bg-gradient-to-b from-midnight via-midnight to-midnight -z-10" />
         <div className="text-center mb-20 max-w-3xl mx-auto px-6">
-          <h2 className="text-5xl md:text-6xl font-display font-bold mb-6 tracking-tight text-white leading-tight">
+          <h2 className="reveal-text text-5xl md:text-6xl font-display font-bold mb-6 tracking-tight text-white leading-tight">
             Intelligent Features. <br />
             <span className="text-white/40">Beautifully Executed.</span>
           </h2>
-          <p className="text-lg md:text-xl text-white/50 font-light tracking-wide leading-relaxed">
+          <p className="reveal-text text-lg md:text-xl text-white/50 font-light tracking-wide leading-relaxed">
             Powered by our advanced AI engine, every interaction is designed to bridge the gap between biological data and human empathy.
           </p>
         </div>
@@ -357,7 +386,7 @@ export const Home = () => {
           })}
         </BentoGrid>
 
-        <div className="text-center">
+        <div className="text-center reveal-fade">
           <Link to="/features">
             <Button variant="outline" size="lg" className="rounded-full px-8">
               Explore All Features
@@ -374,18 +403,18 @@ export const Home = () => {
 
       <Section className="bg-midnight py-32 border-t border-white/[0.05]">
         <div className="text-center mb-20 max-w-3xl mx-auto px-6">
-          <h2 className="text-5xl md:text-6xl font-display font-bold mb-6 tracking-tight text-white leading-tight">
+          <h2 className="reveal-text text-5xl md:text-6xl font-display font-bold mb-6 tracking-tight text-white leading-tight">
             Simple Pricing. <br />
             <span className="text-white/40">Infinite Value.</span>
           </h2>
-          <p className="text-lg md:text-xl text-white/50 font-light tracking-wide leading-relaxed">
+          <p className="reveal-text text-lg md:text-xl text-white/50 font-light tracking-wide leading-relaxed">
             Start your journey together for free, and unlock profound insights when you're ready.
           </p>
         </div>
 
         <div className="flex justify-center items-center px-6 max-w-lg mx-auto perspective-1000">
            {/* Early Access Plan */}
-           <div className="bg-midnight-light/50 backdrop-blur-3xl border border-white/[0.12] p-10 rounded-[40px] w-full hover:border-orchid/50 transition-all duration-700 relative overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col justify-between group hover:-translate-y-2">
+           <div className="reveal-pricing bg-midnight-light/50 backdrop-blur-3xl border border-white/[0.12] p-10 rounded-[40px] w-full hover:border-orchid/50 transition-all duration-700 relative overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col justify-between group hover:-translate-y-2">
               <div className="absolute inset-0 bg-gradient-to-br from-orchid/10 to-transparent opacity-50 pointer-events-none" />
               <div className="absolute top-0 right-8 bg-orchid/20 border border-orchid/30 text-orchid text-[10px] uppercase tracking-widest font-bold px-4 py-1.5 rounded-b-xl z-20 backdrop-blur-md">Early Access</div>
               

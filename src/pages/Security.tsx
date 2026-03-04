@@ -51,6 +51,8 @@ export const Security = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
+    const ta = 'play reverse play reverse';
+
     gsap.fromTo('.sec-header > *',
       { y: 30, autoAlpha: 0 },
       { y: 0, autoAlpha: 1, stagger: 0.08, duration: 1, ease: 'power3.out' }
@@ -60,7 +62,7 @@ export const Security = () => {
       { y: 40, autoAlpha: 0 },
       {
         y: 0, autoAlpha: 1, stagger: 0.1, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: '.sec-pillars', start: 'top 90%' },
+        scrollTrigger: { trigger: '.sec-pillars', start: 'top 90%', toggleActions: ta },
       }
     );
 
@@ -68,7 +70,7 @@ export const Security = () => {
       { y: 30, autoAlpha: 0 },
       {
         y: 0, autoAlpha: 1, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: '.sec-visual', start: 'top 90%' },
+        scrollTrigger: { trigger: '.sec-visual', start: 'top 90%', toggleActions: ta },
       }
     );
 
@@ -76,7 +78,7 @@ export const Security = () => {
       { y: 30, autoAlpha: 0 },
       {
         y: 0, autoAlpha: 1, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: '.sec-code', start: 'top 90%' },
+        scrollTrigger: { trigger: '.sec-code', start: 'top 90%', toggleActions: ta },
       }
     );
   }, { scope: containerRef });

@@ -1,11 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Global ref so other components can call lenis.scrollTo
+export let lenisInstance: Lenis | null = null;
+
 export const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.4,
@@ -16,6 +21,9 @@ export const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
       wheelMultiplier: 0.8,
       touchMultiplier: 1.5,
     });
+
+    lenisRef.current = lenis;
+    lenisInstance = lenis;
 
     // Integrate Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
@@ -28,7 +36,7 @@ export const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
 
     return () => {
       lenis.destroy();
-      gsap.ticker.remove((time) => lenis.raf(time * 1000));
+      lenisInstance = null;
     };
   }, []);
 

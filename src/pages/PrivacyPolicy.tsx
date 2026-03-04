@@ -187,7 +187,7 @@ export const PrivacyPolicy = () => {
               <LI><strong className="text-white/80">Shared insight cards:</strong> Anyone with the link can view shared insight cards until they expire.</LI>
               <LI><strong className="text-white/80">Legal requirements:</strong> We may disclose information if required by law, legal process, or to protect the rights, property, or safety of our users or the public.</LI>
             </UL>
-            <P className="font-medium text-white/70">We do not sell your personal data to any third party.</P>
+            <p className="font-medium text-white/70 text-sm leading-relaxed mb-4">We do not sell your personal data to any third party.</p>
 
             <H2>5. End-to-End Encryption</H2>
             <P>All chat text messages, images, and voice messages between partners are end-to-end encrypted using ECDH P-256 key exchange. Your private key never leaves your device in plaintext. We cannot read your encrypted messages, even if compelled by law. We cannot recover encrypted data if you lose your private key without a PIN backup.</P>

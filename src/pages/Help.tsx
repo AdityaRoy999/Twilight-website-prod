@@ -64,7 +64,7 @@ export const Help = () => {
             <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-white/70">Support</span>
           </div>
           <div className="flex items-center justify-center gap-4 mb-6">
-            <img src="/twilight.png" alt="Twilight Garden" className="w-20 h-20 md:w-24 md:h-24 drop-shadow-[0_4px_20px_rgba(224,86,253,0.3)]" />
+            <img src="/twilight.png" alt="Twilight Garden" className="w-20 md:w-24 object-contain" />
           </div>
           <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 tracking-tight text-white leading-tight">
             <TextReveal text="Twilight Garden" className="justify-center" />
@@ -75,30 +75,8 @@ export const Help = () => {
         </div>
 
         {/* Resource Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto mb-24 px-6 help-cards-grid">
-          <div className="help-card glass-card rounded-[24px] p-8 group hover:border-orchid/20 transition-all duration-500 cursor-pointer hover:-translate-y-1">
-            <div className="w-14 h-14 rounded-2xl bg-orchid/8 border border-orchid/15 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform duration-500">
-              <img src="/svg/star-svgrepo-com.svg" alt="" className="w-7 h-7 opacity-70 group-hover:opacity-100 transition-opacity" style={{ filter: 'brightness(0) invert(1)' }} />
-            </div>
-            <h3 className="text-lg font-bold mb-2 text-white">Documentation</h3>
-            <p className="text-white/40 text-sm font-light leading-relaxed mb-4">Detailed guides on setup, partner sync, encryption keys, and advanced features.</p>
-            <span className="text-orchid text-xs font-medium flex items-center gap-1 group-hover:gap-2 transition-all duration-300">
-              Browse Docs <ExternalLink size={12} />
-            </span>
-          </div>
-
-          <div className="help-card glass-card rounded-[24px] p-8 group hover:border-twilight/20 transition-all duration-500 cursor-pointer hover:-translate-y-1">
-            <div className="w-14 h-14 rounded-2xl bg-twilight/8 border border-twilight/15 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform duration-500">
-              <img src="/svg/message-circle-svgrepo-com.svg" alt="" className="w-7 h-7 opacity-70 group-hover:opacity-100 transition-opacity" style={{ filter: 'brightness(0) invert(1)' }} />
-            </div>
-            <h3 className="text-lg font-bold mb-2 text-white">Community</h3>
-            <p className="text-white/40 text-sm font-light leading-relaxed mb-4">Connect with other couples, share feedback, and find community support.</p>
-            <span className="text-twilight text-xs font-medium flex items-center gap-1 group-hover:gap-2 transition-all duration-300">
-              Join Forum <ExternalLink size={12} />
-            </span>
-          </div>
-
-          <div className="help-card glass-card rounded-[24px] p-8 group hover:border-emerald-glow/20 transition-all duration-500 cursor-pointer hover:-translate-y-1">
+        <div className="flex justify-center gap-5 max-w-5xl mx-auto mb-24 px-6 help-cards-grid">
+          <div className="help-card glass-card rounded-[24px] p-8 group hover:border-emerald-glow/20 transition-all duration-500 cursor-pointer hover:-translate-y-1 w-full max-w-sm">
             <div className="w-14 h-14 rounded-2xl bg-emerald-glow/8 border border-emerald-glow/15 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform duration-500">
               <Mail className="text-emerald-glow" size={24} />
             </div>
