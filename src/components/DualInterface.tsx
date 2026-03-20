@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 
 const userFeatures = [
-  'Fluid logging UI',
-  'Deep analytics dashboard',
-  'Privacy Sandbox',
-  'Wellness Hub'
+  'Easy Health Logging',
+  'Your Health Dashboard',
+  'Private & Secure',
+  'Wellness Tips'
 ];
 
 const partnerFeatures = [

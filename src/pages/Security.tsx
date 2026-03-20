@@ -93,7 +93,7 @@ export const Security = () => {
         <div className="text-center mb-28 sec-header max-w-4xl mx-auto px-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-glow/5 border border-emerald-glow/15 mb-8 backdrop-blur-md">
             <Shield size={12} className="text-emerald-glow" />
-            <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-emerald-glow/80">Zero-Knowledge Architecture</span>
+            <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-emerald-glow/80">Your Privacy Design</span>
           </div>
           <h1 className="text-5xl md:text-[80px] font-display font-bold mb-8 tracking-tight text-white leading-[1.05]">
             <TextReveal text="Your Data. Your Keys." className="justify-center" />

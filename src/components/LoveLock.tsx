@@ -59,7 +59,7 @@ export const LoveLock = () => {
       <div className="relative z-10 text-center mb-20 lovelock-header">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
           <Lock size={12} className="text-white/70" />
-          <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-white/70">Military-Grade Encryption</span>
+          <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-white/70">Private & Secure</span>
         </div>
         
         <h2 className="text-5xl md:text-7xl font-display font-bold mb-6 tracking-tighter text-white leading-tight">
@@ -68,7 +68,7 @@ export const LoveLock = () => {
         </h2>
         
         <p className="text-xl text-white/50 max-w-2xl mx-auto leading-relaxed font-light tracking-wide">
-          A truly intimate digital sanctuary. Share notes, delicate moments, and personal thoughts with absolute zero-knowledge security.
+          A private space just for you two. Share messages, thoughts, and moments with complete privacy and security.
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export const LoveLock = () => {
           <div className="chat-footer flex justify-center pt-8 relative z-30">
             <div className="flex items-center gap-2 text-xs text-white/40 bg-white/[0.02] px-4 py-2 rounded-full border border-white/[0.05] backdrop-blur-xl">
               <Lock size={10} className="text-white/60" />
-              <span className="tracking-wide">End-to-end encrypted transmission</span>
+              <span className="tracking-wide">Messages stay private and secure</span>
             </div>
           </div>
         </div>

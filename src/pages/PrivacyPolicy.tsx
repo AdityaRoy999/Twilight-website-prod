@@ -51,7 +51,7 @@ export const PrivacyPolicy = () => {
               <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-white/70">Legal</span>
             </div>
             <div className="flex items-center justify-center gap-4 mb-6">
-              <img src="/twilight.png" alt="Twilight Garden" className="w-16 h-16 drop-shadow-[0_4px_16px_rgba(224,86,253,0.3)]" />
+              <img src="/twilight.png" alt="Twilight Garden" className="w-16 h-16 object-contain drop-shadow-[0_4px_16px_rgba(224,86,253,0.3)]" />
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight text-white mb-4">Privacy Policy</h1>
             <p className="text-white/40 text-sm font-light">Last Updated: March 3, 2026</p>
@@ -175,8 +175,8 @@ export const PrivacyPolicy = () => {
             <H3>4.5 Giphy (GIF Search & Display)</H3>
             <P>Provides GIF search and trending GIF feeds in the chat. Your search queries and IP address are shared directly with Giphy. Content is filtered to PG-13.</P>
 
-            <H3>4.6 TURN/STUN Servers (Audio/Video Calls)</H3>
-            <P>ExpressTurn (primary), Metered OpenRelay (fallback), and Google STUN facilitate peer-to-peer WebRTC calls. Call audio and video are <strong className="text-white/80">not recorded or stored</strong> by us or the relay providers. Streams exist only for the duration of the call.</P>
+            <H3>4.6 Audio & Video Call Server</H3>
+            <P>We use secure servers to help make audio and video calls possible between you and your partner. Audio and video are <strong className="text-white/80">not recorded or stored</strong> by us. They only exist during the call.</P>
 
             <H3>4.7 Serper API (Product Search)</H3>
             <P>Used for AI-powered product/gift search recommendations. Search queries generated from partner wellness context are processed by Serper.</P>

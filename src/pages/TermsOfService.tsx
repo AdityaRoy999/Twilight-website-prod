@@ -51,7 +51,7 @@ export const TermsOfService = () => {
               <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-white/70">Legal</span>
             </div>
             <div className="flex items-center justify-center gap-4 mb-6">
-              <img src="/twilight.png" alt="Twilight Garden" className="w-16 h-16 drop-shadow-[0_4px_16px_rgba(224,86,253,0.3)]" />
+              <img src="/twilight.png" alt="Twilight Garden" className="w-16 h-16 object-contain drop-shadow-[0_4px_16px_rgba(224,86,253,0.3)]" />
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight text-white mb-4">Terms of Service</h1>
             <p className="text-white/40 text-sm font-light">Last Updated: March 3, 2026</p>
@@ -75,8 +75,8 @@ export const TermsOfService = () => {
             <UL>
               <LI><strong className="text-white/80">Partner pairing</strong> — Link your account with a partner using a pairing code</LI>
               <LI><strong className="text-white/80">Shared cycle insights</strong> — Your partner can view your cycle data and daily logs (with your consent)</LI>
-              <LI><strong className="text-white/80">Love Notes</strong> — End-to-end encrypted chat with text, images, voice messages, and GIFs</LI>
-              <LI><strong className="text-white/80">Audio & video calls</strong> — Peer-to-peer WebRTC calling between partners</LI>
+              <LI><strong className="text-white/80">Love Notes</strong> — Private, secure messages with text, images, voice messages, and GIFs</LI>
+              <LI><strong className="text-white/80">Audio & video calls</strong> — Direct calls between partners</LI>
               <LI><strong className="text-white/80">Interactive games</strong> — 19 couple games including trivia, word games, and classic board games</LI>
               <LI><strong className="text-white/80">Ghost Mode</strong> — Temporarily hide your cycle data from your partner while maintaining chat access</LI>
             </UL>
@@ -95,7 +95,7 @@ export const TermsOfService = () => {
               <LI>PDF health reports — Export your cycle and health data as a downloadable PDF</LI>
               <LI>Shared insight cards — Generate shareable wellness insight cards with expiring links</LI>
               <LI>Multi-device support — Android, desktop (Windows/macOS/Linux), and web browsers</LI>
-              <LI>End-to-end encryption — Military-grade encryption for chat messages, media, and health data payloads</LI>
+              <LI>End-to-end encryption — Strong security for chat messages, media, and your health information</LI>
               <LI>Home screen widgets — Android widgets for quick access to partner status and quick actions</LI>
             </UL>
 
@@ -164,14 +164,14 @@ export const TermsOfService = () => {
             <UL>
               <LI>AI-generated text (wellness tips, empathy alerts, love notes, gift suggestions) may occasionally be inaccurate, misleading, or inappropriate.</LI>
               <LI>Your logged symptoms, moods, cycle phase, sleep quality, and energy data may be processed by Google's Gemini AI. Your name, email, or other personally identifiable information is <strong className="text-white/80">never</strong> sent to the AI service.</LI>
-              <LI>AI requests are processed server-side through our edge functions — the App does not connect to Google AI directly.</LI>
+              <LI>AI requests are processed on our servers — the App doesn't connect to other AI services directly.</LI>
               <LI>AI-generated content should not be treated as medical, psychological, or professional advice.</LI>
             </UL>
 
             <H2>7. Audio & Video Calls</H2>
             <UL>
-              <LI>Audio and video calls between partners use peer-to-peer WebRTC technology.</LI>
-              <LI>Call streams may be relayed through third-party TURN servers when a direct connection is not possible.</LI>
+              <LI>Audio and video calls between partners use direct, secure technology.</LI>
+              <LI>Call streams may go through secure servers when a direct connection isn't possible.</LI>
               <LI>We do <strong className="text-white/80">not</strong> record, store, or monitor call audio or video content.</LI>
             </UL>
 
@@ -215,7 +215,7 @@ export const TermsOfService = () => {
                 ['Google Firebase/FCM', 'Push notification delivery'],
                 ['Google Gemini AI', 'AI-generated wellness insights and suggestions'],
                 ['Giphy', 'GIF search and display in chat'],
-                ['ExpressTurn / Metered', 'TURN/STUN servers for WebRTC call relay'],
+                ['Secure call servers', 'Help make audio and video calls work smoothly'],
                 ['Serper', 'Web search for product recommendations'],
               ]}
             />

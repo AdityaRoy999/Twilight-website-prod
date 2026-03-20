@@ -12,7 +12,7 @@ const values = [
     color: 'text-orchid',
     borderColor: 'group-hover:border-orchid/20',
     bgColor: 'bg-orchid/8',
-    desc: 'We believe intimate data belongs to you. That\'s why we built a zero-knowledge architecture from day one.'
+    desc: 'We believe your personal data is yours alone. Your health information stays safe and private on your device.'
   },
   {
     icon: Lightbulb,
@@ -20,7 +20,7 @@ const values = [
     color: 'text-twilight',
     borderColor: 'group-hover:border-twilight/20',
     bgColor: 'bg-twilight/8',
-    desc: 'Our AI models are trained on peer-reviewed endocrinology research, not just generic averages.'
+    desc: 'Our predictions are based on real medical research about how your body works, not guesses.'
   },
   {
     icon: Heart,
@@ -28,7 +28,7 @@ const values = [
     color: 'text-emerald-glow',
     borderColor: 'group-hover:border-emerald-glow/20',
     bgColor: 'bg-emerald-glow/8',
-    desc: 'We reject the "pink tax" aesthetic. Health tools should be beautiful, modern, and respectful.'
+    desc: 'Beautiful design that\'s modern and respectful. We built this for real people, not marketing.'
   }
 ];
 
@@ -72,10 +72,10 @@ export const About = () => {
             <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-white/70">Our Story</span>
           </div>
           <h1 className="text-5xl md:text-7xl font-display font-bold mb-8 tracking-tight text-white leading-tight">
-            <TextReveal text="We Build for Connection." className="justify-center" />
+            <TextReveal text="Built for Better Relationships." className="justify-center" />
           </h1>
           <p className="text-xl text-white/50 leading-relaxed font-light max-w-3xl mx-auto">
-            Twilight Garden was born from a simple observation: health data is often isolated, but health impacts are shared. We are a team of engineers, designers, and health experts committed to bridging the gap between biological reality and relational empathy.
+            We started with a simple idea: your health shouldn't be hidden from your partner. We built Twilight Garden to help couples understand each other better and support one another.
           </p>
         </div>
 

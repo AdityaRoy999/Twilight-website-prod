@@ -17,7 +17,7 @@ export const TrustBar = () => {
           </div>
           <div className="flex items-center gap-2">
             <Lock size={20} />
-            <span className="font-display font-medium">Zero-Knowledge Architecture</span>
+            <span className="font-display font-medium">Your Data Stays Private</span>
           </div>
           <div className="flex items-center gap-2">
             <Smartphone size={20} />

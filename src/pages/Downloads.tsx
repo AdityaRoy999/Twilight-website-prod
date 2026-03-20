@@ -104,7 +104,7 @@ export const Downloads = () => {
             <TextReveal text="Universal Sync. Native Fidelity." className="justify-center" />
           </h1>
           <p className="text-lg md:text-xl text-white/50 font-light tracking-wide leading-relaxed">
-            Experience the deeply connected Twilight Garden ecosystem across all your premium devices.
+            Experience Twilight Garden seamlessly across all your devices.
           </p>
         </div>
 

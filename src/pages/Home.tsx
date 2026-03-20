@@ -56,7 +56,7 @@ const EnergyFlowHeader = () => (
     <div className="flex items-center justify-between mb-2">
       <div>
         <h4 className="text-[10px] font-semibold text-white/90">Energy Flow</h4>
-        <p className="text-[8px] text-white/40">Vitality patterns recently</p>
+        <p className="text-[8px] text-white/40">How your energy has been recently</p>
       </div>
       <div className="w-6 h-6 rounded-lg bg-amber-500/20 flex items-center justify-center">
         <img src="/svg/lightning.svg" alt="" className="w-3 h-3" style={{ filter: 'brightness(0) invert(1)' }} />
@@ -198,7 +198,7 @@ const EnergySplitHeader = () => (
 /* 6. QR Security */
 const SecurityQRHeader = () => (
   <div className="h-full w-full bg-gradient-to-br from-emerald-900/10 via-midnight to-midnight-light p-3 flex flex-col items-center overflow-hidden">
-    <p className="text-[7px] text-white/40 text-center mb-1 leading-relaxed max-w-[85%]">Messages are secured with end-to-end encryption</p>
+    <p className="text-[7px] text-white/40 text-center mb-1 leading-relaxed max-w-[85%]">Your messages stay private and secure</p>
     <div className="px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 mb-2">
       <span className="text-[7px] text-emerald-400 font-medium tracking-wider">✓ VERIFIED CONNECTION</span>
     </div>
@@ -268,8 +268,8 @@ const features = [
   },
   {
     icon: <SvgIcon src="/svg/brain.svg" />,
-    title: 'Predictive Intel',
-    desc: 'Advanced AI forecasting for emotional shifts, energy levels, and biometric patterns.',
+    title: 'Smart Forecasting',
+    desc: 'The app learns your patterns and helps you predict how you\'ll feel.',
     header: <EnergyFlowHeader />,
   },
   {
@@ -288,13 +288,13 @@ const features = [
   {
     icon: <SvgIcon src="/svg/eye-off-svgrepo-com.svg" />,
     title: 'Health Insights',
-    desc: 'Clinical-grade energy analytics with split breakdowns and vitality tracking.',
+    desc: 'Understand your energy patterns with simple, clear breakdowns.',
     header: <EnergySplitHeader />,
   },
   {
     icon: <SvgIcon src="/svg/lock-alt-svgrepo-com.svg" />,
-    title: 'Zero-Knowledge Privacy',
-    desc: 'End-to-end encrypted connections with QR verification and safety numbers.',
+    title: 'Private & Secure',
+    desc: 'Your messages stay private. Only you and your partner can read them.',
     header: <SecurityQRHeader />,
   },
   {
@@ -408,7 +408,7 @@ export const Home = () => {
             <span className="text-white/40">Infinite Value.</span>
           </h2>
           <p className="reveal-text text-lg md:text-xl text-white/50 font-light tracking-wide leading-relaxed">
-            Start your journey together for free, and unlock profound insights when you're ready.
+            Start your journey together for free, and get insights when you're ready.
           </p>
         </div>
 
@@ -425,8 +425,8 @@ export const Home = () => {
                 <ul className="space-y-4 mb-10 text-white/80 text-sm">
                   <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-orchid shadow-[0_0_10px_rgba(224,86,253,0.5)]" /> Everything unlocked (Free for now)</li>
                   <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-orchid shadow-[0_0_10px_rgba(224,86,253,0.5)]" /> Shared cycle calendar</li>
-                  <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-orchid shadow-[0_0_10px_rgba(224,86,253,0.5)]" /> Predictive AI forecasting</li>
-                  <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-orchid shadow-[0_0_10px_rgba(224,86,253,0.5)]" /> Unlimited encrypted history</li>
+                  <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-orchid shadow-[0_0_10px_rgba(224,86,253,0.5)]" /> Smart forecasting to predict your body\'s needs</li>
+                  <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-orchid shadow-[0_0_10px_rgba(224,86,253,0.5)]" /> Keep your full health history safe</li>
                 </ul>
               </div>
               <Link to="/pricing" className="relative z-10">

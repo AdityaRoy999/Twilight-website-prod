@@ -29,8 +29,8 @@ export const Security = () => {
     <Section id="security" className="bg-midnight py-32" ref={containerRef}>
       <div className="text-center mb-24 security-header max-w-3xl mx-auto px-6">
         <h2 className="text-5xl md:text-6xl font-display font-bold mb-6 tracking-tight text-white leading-tight">
-          Military-Grade Cryptography. <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-700 drop-shadow-[0_0_15px_rgba(52,211,153,0.3)]">Zero-Knowledge Design.</span>
+          Your Privacy Matters. <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-700 drop-shadow-[0_0_15px_rgba(52,211,153,0.3)]">Always Protected.</span>
         </h2>
         <p className="text-lg md:text-xl text-white/50 font-light tracking-wide leading-relaxed">
           We couldn't read your data even if we tried. 

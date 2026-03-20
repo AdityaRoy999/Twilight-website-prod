@@ -226,7 +226,7 @@ export const Preloader = ({ onComplete }: { onComplete: () => void }) => {
               ))}
             </h1>
             <p className="preloader-subtitle text-white/25 text-xs font-light tracking-[0.25em] uppercase mt-3">
-              Connection. Synchronized.
+              Introducing Twilight Garden
             </p>
           </div>
 

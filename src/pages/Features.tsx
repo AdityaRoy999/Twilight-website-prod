@@ -13,20 +13,20 @@ const SvgFeatureIcon = ({ src }: { src: string }) => (
 const primaryFeatures = [
   { 
     svgIcon: '/svg/star-svgrepo-com.svg', 
-    title: 'Core Aesthetic & Interface Customization', 
-    desc: 'Seasons Theme Engine recolors the application in "Blush" or "Twilight". Experience spring-based fluid animations and bounce physics with Visual Ergonomics for motion-sensitivity toggles.', 
+    title: 'Choose Your Look & Feel', 
+    desc: 'Pick between Blush or Twilight themes. Smooth animations you can turn on or off. Everything designed to be easy on your eyes.', 
     color: 'text-orchid', bg: 'bg-orchid/10', border: 'group-hover:border-orchid/30' 
   },
   { 
     svgIcon: '/svg/shield-check-svgrepo-com.svg', 
-    title: 'Security, Privacy & Offline-First', 
-    desc: 'Zero-Internet core utilizing IndexedDB locally. Payload utilizes AES encryption with PIN-Lock protection ensuring granular privacy prior to secure syncing.', 
+    title: 'Privacy & Security', 
+    desc: 'Works offline. Your data is protected with a PIN you set. We never see your personal information.', 
     color: 'text-twilight', bg: 'bg-twilight/10', border: 'group-hover:border-twilight/30' 
   },
   { 
     svgIcon: '/svg/heart-sync.svg', 
-    title: 'Health Tracking & Lifecycle Data', 
-    desc: 'Breathtaking Ambient Cycle Dashboards mapping phases and a seamless Daily Ritual input for multi-dimensional tracking connecting directly into an infinite-scrolling historical archive.', 
+    title: 'Track Your Health', 
+    desc: 'Beautiful dashboard showing your cycle phases and daily health. All your history saved and searchable.', 
     color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'group-hover:border-emerald-500/30' 
   }
 ];
@@ -34,20 +34,20 @@ const primaryFeatures = [
 const partnerFeatures = [
   { 
     svgIcon: '/svg/share-svgrepo-com.svg', 
-    title: 'Secure Onboarding', 
-    desc: 'A dedicated connect handshake and One-Way Data Diode design ensures an asymmetrical relationship with pure read-only state isolation.',
+    title: 'Easy Partner Connection', 
+    desc: 'Send an invite to your partner and they can see what you want to share. Simple and secure.',
     color: 'text-cyan-400', bg: 'bg-cyan-500/10', border: 'group-hover:border-cyan-500/30'
   },
   { 
     svgIcon: '/svg/message-circle-svgrepo-com.svg', 
-    title: 'The Empathy Dashboard', 
-    desc: 'Acts as an educational interface with "What This Means" phase translation and live mood streaming tracking core emotional shifts dynamically.',
+    title: 'Understand Better', 
+    desc: 'See what your partner is going through. Get tips on how to help and support them.',
     color: 'text-blue-400', bg: 'bg-blue-500/10', border: 'group-hover:border-blue-500/30'
   },
   { 
     svgIcon: '/svg/notification-bing-svgrepo-com.svg', 
-    title: 'Direct Action Broadcasts', 
-    desc: 'Native real-time delivery routing "Support Pings" strictly through WebSockets and triggering immediate native Windows desktop notifications without the app being foregrounded.',
+    title: 'Quick Reminders', 
+    desc: 'Get instant notifications when your partner needs support. You\'ll get alerted even when the app is closed.',
     color: 'text-violet-400', bg: 'bg-violet-500/10', border: 'group-hover:border-violet-500/30'
   }
 ];
@@ -55,14 +55,14 @@ const partnerFeatures = [
 const aiFeatures = [
   { 
     svgIcon: '/svg/brain.svg', 
-    title: 'Analytic Recognition Engine', 
-    desc: 'Deduced predictive triggers identifying symptom clusters historically and curating holistic self-support regimens intuitively.',
+    title: 'Smart Pattern Recognition', 
+    desc: 'The app learns your patterns and predicts what you might need. Suggests tips that actually work for you.',
     color: 'text-rose-400', bg: 'bg-rose-500/10', border: 'group-hover:border-rose-500/30'
   },
   { 
     svgIcon: '/svg/heart-sync.svg', 
-    title: 'Relationship Translator', 
-    desc: 'Translating active state into direct coaching instructions and forecasting friction warnings to simplify empathy barriers profoundly.',
+    title: 'Relationship Helper', 
+    desc: 'Get clear advice on how to support your partner. Helps you avoid misunderstandings and build connection.',
     color: 'text-yellow-400', bg: 'bg-yellow-500/10', border: 'group-hover:border-yellow-500/30'
   }
 ];
@@ -111,14 +111,14 @@ export const Features = () => {
         <div className="text-center mb-32 max-w-4xl mx-auto px-6 feat-header">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
             <Sparkles size={12} className="text-white/70" />
-            <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-white/70">Core Architecture</span>
+            <span className="text-[10px] font-medium font-mono uppercase tracking-[0.2em] text-white/70">How It Works</span>
           </div>
           
           <h1 className="text-6xl md:text-[84px] font-display font-bold leading-[1.05] tracking-tighter text-white mb-8">
             <TextReveal text="Intelligence Meets Intimacy." className="justify-center" />
           </h1>
           <p className="text-xl md:text-2xl text-white/50 font-light tracking-wide leading-relaxed max-w-3xl mx-auto">
-            Explore the profound technology that makes Twilight Garden the most sophisticated relationship health platform ever constructed.
+            See how technology helps you and your partner understand each other better.
           </p>
         </div>
 

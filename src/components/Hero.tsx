@@ -55,15 +55,15 @@ export const Hero = () => {
         <div className="hero-text max-w-2xl">
           <div className="overflow-hidden mb-2">
             <h1 className="text-6xl md:text-[80px] font-display font-bold leading-[1.05] mb-8 tracking-tighter text-white">
-              <span className="inline-block relative z-10">{'Connection.'.split('').map((char, i) => <span key={`c-${i}`} className="inline-block split-char">{char === ' ' ? '\u00A0' : char}</span>)}</span>
+              <span className="inline-block relative z-10">{'Introducing'.split('').map((char, i) => <span key={`c-${i}`} className="inline-block split-char">{char === ' ' ? '\u00A0' : char}</span>)}</span>
               <br />
               <span className="text-white/70 inline-block pr-4 relative z-10">
-                {'Synchronized.'.split('').map((char, i) => <span key={`s-${i}`} className="inline-block split-char">{char === ' ' ? '\u00A0' : char}</span>)}
+                {'Twilight Garden.'.split('').map((char, i) => <span key={`s-${i}`} className="inline-block split-char">{char === ' ' ? '\u00A0' : char}</span>)}
               </span>
             </h1>
           </div>
           <p className="text-xl md:text-2xl text-white/50 mb-10 max-w-lg leading-relaxed font-light tracking-wide">
-            An elegant ecosystem that transforms menstrual health into shared understanding, predictive care, and profound support.
+            An app that helps you understand your body, share your health with your partner, and build stronger relationships together.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
